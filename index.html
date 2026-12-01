@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Elasmma for Real Estate</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Amiri:wght@400;700&display=swap">
+<style>
+/* Layout: one centered column on a black ground with a soft gold glow; white link buttons kept as before */
+:root {
+  --bg: #0a0a0a;
+  --bg-2: #15120c;
+  --gold: #d4af5f;
+  --gold-hi: #f3d98f;
+  --gold-lo: #8a6324;
+  --text: #efe6d2;
+  --muted: #b3a68a;
+  --card: #ffffff;
+  --card-ink: #15211e;
+  --card-muted: #5b6965;
+  --card-line: #e2dccd;
+  --font: "Cinzel", "Amiri", Georgia, serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+body {
+  background:
+    radial-gradient(ellipse 80% 45% at 50% 0%, rgba(212,175,95,.22), transparent 70%),
+    linear-gradient(180deg, var(--bg-2), var(--bg) 55%);
+  background-color: var(--bg);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+  min-height: 100vh;
+  padding-block: 28px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+html[lang="ar"] body { font-size: 18px; }
+.wrap { max-width: 460px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+
+.topbar { display: flex; justify-content: flex-end; }
+.lang {
+  font-family: var(--font);
+  font-size: .9rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  color: var(--gold-hi);
+  background: transparent;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  padding: 6px 16px;
+  cursor: pointer;
+}
+.lang:hover { background: rgba(212,175,95,.14); }
+.lang:focus-visible, .btn:focus-visible, .mini:focus-visible { outline: 3px solid var(--gold-hi); outline-offset: 2px; }
+
+header { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
+.logo { width: min(240px, 70vw); height: auto; filter: drop-shadow(0 6px 18px rgba(212,175,95,.25)); }
+h1 {
+  margin: 0;
+  font-weight: 700;
+  font-size: clamp(2rem, 9vw, 2.8rem);
+  line-height: 1.1;
+  letter-spacing: .04em;
+  background: linear-gradient(180deg, var(--gold-hi), var(--gold) 55%, var(--gold-lo));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  text-wrap: balance;
+}
+h1 .sub {
+  display: block;
+  font-size: .42em;
+  font-weight: 600;
+  letter-spacing: .28em;
+  margin-top: 8px;
+}
+html[lang="ar"] h1 { letter-spacing: 0; }
+html[lang="ar"] h1 .sub { letter-spacing: 0; font-size: .5em; }
+.rule { width: 120px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); border: 0; margin: 4px 0; }
+.tag { margin: 0; color: var(--muted); font-size: .95rem; max-width: 34ch; }
+
+.section-title {
+  margin: 0;
+  text-align: center;
+  color: var(--gold);
+  font-size: .85rem;
+  font-weight: 600;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+html[lang="ar"] .section-title { letter-spacing: 0; font-size: 1.05rem; }
+
+.links { display: flex; flex-direction: column; gap: 12px; }
+.btn {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 16px;
+  background: var(--card);
+  border: 1px solid var(--card-line);
+  border-radius: 14px;
+  color: var(--card-ink);
+  text-decoration: none;
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+.btn:hover { transform: translateY(-2px); border-color: var(--gold); box-shadow: 0 8px 22px -10px rgba(212,175,95,.55); }
+.ico { flex: none; width: 44px; height: 44px; border-radius: 11px; display: grid; place-items: center; color: #fff; }
+.ico svg { width: 22px; height: 22px; fill: currentColor; }
+.fb .ico { background: #1877f2; }
+.ig .ico { background: linear-gradient(45deg, #f9a43a, #e1306c 50%, #833ab4); }
+.tt .ico { background: #000; }
+.wa .ico, .ico.wa { background: #25d366; }
+.ico.ph { background: #1f4d43; }
+.txt { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.txt strong { font-weight: 700; font-size: 1rem; }
+.txt small { color: var(--card-muted); font-size: .82rem; }
+.arrow { color: var(--card-muted); flex: none; font-family: system-ui, sans-serif; }
+html[dir="rtl"] .arrow { transform: scaleX(-1); }
+
+.phone {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  padding: 14px 16px;
+  background: var(--card);
+  border: 1px solid var(--card-line);
+  border-radius: 14px;
+  color: var(--card-ink);
+}
+.num { font-family: "Cinzel", Georgia, serif; font-weight: 700; font-size: 1.05rem; direction: ltr; unicode-bidi: isolate; user-select: all; font-variant-numeric: tabular-nums; }
+.phone .txt { min-width: 150px; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.mini {
+  font-family: var(--font);
+  font-size: .8rem; font-weight: 700;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--card-line);
+  background: #f6f2e8;
+  color: var(--card-ink);
+  text-decoration: none;
+  cursor: pointer;
+}
+.mini:hover { border-color: var(--gold); }
+.mini.wa { background: #25d366; border-color: #25d366; color: #fff; }
+
+.qr { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.qr-frame {
+  padding: 12px;
+  background: #fff;
+  border-radius: 16px;
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 0 6px rgba(212,175,95,.12);
+}
+.qr-frame img { display: block; width: 180px; height: 180px; image-rendering: pixelated; }
+.qr p { margin: 0; color: var(--muted); font-size: .9rem; }
+
+footer { text-align: center; color: var(--muted); font-size: .78rem; letter-spacing: .08em; }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover { transform: none; } }
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <div class="topbar">
+    <button class="lang" id="lang-toggle" type="button" aria-label="Switch language">العربية</button>
+  </div>
+
+  <header>
+    <svg class="logo" role="img" aria-label="Elasmma logo" xmlns="http://www.w3.org/2000/svg" viewBox="20 150 940 480">
+  <defs>
+    <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8a6324"/>
+      <stop offset="0.3" stop-color="#f4d98f"/>
+      <stop offset="0.55" stop-color="#c39a45"/>
+      <stop offset="0.8" stop-color="#f0d27f"/>
+      <stop offset="1" stop-color="#9c7230"/>
+    </linearGradient>
+  </defs>
+  <clipPath id="lc"><rect x="0" y="0" width="748" height="700"/></clipPath>
+  <g clip-path="url(#lc)" fill="none" stroke="url(#lg)" stroke-width="56" stroke-linejoin="miter" stroke-miterlimit="10">
+    <polyline points="780,326 515,206 328,290 328,470 515,394 780,501"/>
+    <polyline points="328,592 328,552 515,474 700,552 700,592"/>
+  </g>
+  <g fill="url(#lg)">
+    <rect x="384" y="302" width="60" height="64"/>
+    <rect x="580" y="300" width="60" height="66"/>
+    <path d="M30 664 C 150 600, 300 575, 470 588 C 640 600, 820 600, 940 512 C 830 620, 640 625, 470 612 C 300 600, 160 615, 30 664 Z"/>
+  </g>
+</svg>
+
+    <h1><span data-en="Elasmma" data-ar="العاصمة">Elasmma</span><span class="sub" data-en="For Real Estate" data-ar="العقارية">For Real Estate</span></h1>
+    <hr class="rule">
+    <p class="tag" data-en="Follow us and get in touch on your favorite platform." data-ar="تابعنا وتواصل معنا عبر منصتك المفضلة">Follow us and get in touch on your favorite platform.</p>
+  </header>
+
+  <nav class="links" aria-label="Social links">
+    <a class="btn fb" href="https://www.facebook.com/share/g/1Aa9a16sTS/" target="_blank" rel="noopener">
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8V22h3.4z"/></svg></span>
+      <span class="txt"><strong data-en="Facebook Page" data-ar="صفحة فيسبوك">Facebook Page</strong><small data-en="Listings and updates" data-ar="العروض والتحديثات">Listings and updates</small></span>
+      <span class="arrow" aria-hidden="true">&rarr;</span>
+    </a>
+    <a class="btn ig" href="https://www.instagram.com/elasima_el3karia?dmpr=d2J1Y3RpY25hNThi" target="_blank" rel="noopener">
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM21.9 8c-.1-1.6-.4-3-1.6-4.2C19.1 2.6 17.6 2.2 16 2.1 14.4 2 9.6 2 8 2.1 6.4 2.2 5 2.5 3.8 3.7 2.6 4.9 2.2 6.4 2.1 8 2 9.6 2 14.4 2.1 16c.1 1.6.4 3 1.6 4.2 1.2 1.2 2.6 1.6 4.2 1.6 1.6.1 6.4.1 8 0 1.6-.1 3-.4 4.2-1.6 1.2-1.2 1.6-2.6 1.6-4.2.1-1.6.1-6.4 0-8zm-2 9.8a3.2 3.2 0 0 1-1.8 1.8c-1.3.5-4.3.4-5.7.4s-4.4.1-5.7-.4a3.2 3.2 0 0 1-1.8-1.8c-.5-1.3-.4-4.3-.4-5.7s-.1-4.4.4-5.7A3.2 3.2 0 0 1 6.3 4.6c1.3-.5 4.3-.4 5.7-.4s4.4-.1 5.7.4a3.2 3.2 0 0 1 1.8 1.8c.5 1.3.4 4.3.4 5.7s.1 4.4-.4 5.7z"/></svg></span>
+      <span class="txt"><strong data-en="Instagram" data-ar="إنستغرام">Instagram</strong><small data-en="Photos and property tours" data-ar="صور وجولات داخل العقارات">Photos and property tours</small></span>
+      <span class="arrow" aria-hidden="true">&rarr;</span>
+    </a>
+    <a class="btn tt" href="https://www.tiktok.com/@el3asiema?_r=1&amp;_t=ZS-9Bqkm6Z7qPU" target="_blank" rel="noopener">
+      <span class="ico"><svg viewBox="0 0 448 512"><path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/></svg></span>
+      <span class="txt"><strong data-en="TikTok" data-ar="تيك توك">TikTok</strong><small data-en="Short property videos" data-ar="فيديوهات قصيرة للعقارات">Short property videos</small></span>
+      <span class="arrow" aria-hidden="true">&rarr;</span>
+    </a>
+    <a class="btn wa" href="https://chat.whatsapp.com/DjnrWMWFjET1WBvT3pZodO" target="_blank" rel="noopener">
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.800-1.7-2.100-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.600-.2-.4A9.8 9.8 0 1 1 12 21.8zM12 0a12 12 0 0 0-10.3 18L0 24l6.2-1.600A12 12 0 1 0 12 0z"/></svg></span>
+      <span class="txt"><strong data-en="WhatsApp Community" data-ar="مجتمع واتساب">WhatsApp Community</strong><small data-en="Join to get new offers first" data-ar="انضم لتصلك العروض الجديدة أولاً">Join to get new offers first</small></span>
+      <span class="arrow" aria-hidden="true">&rarr;</span>
+    </a>
+  </nav>
+
+  <h2 class="section-title" data-en="Call us" data-ar="اتصل بنا">Call us</h2>
+  <div class="links">
+    <div class="phone">
+      <span class="ico ph"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></span>
+      <span class="txt"><span class="num" id="n1" dir="ltr">+20 114 590 9366</span></span>
+      <span class="actions">
+        <a class="mini" href="tel:+201145909366" data-en="Call" data-ar="اتصال">Call</a>
+        <a class="mini wa" href="https://wa.me/201145909366" target="_blank" rel="noopener" data-en="WhatsApp" data-ar="واتساب">WhatsApp</a>
+        <button class="mini copy" type="button" data-num="+201145909366" data-en="Copy" data-ar="نسخ">Copy</button>
+      </span>
+    </div>
+    <div class="phone">
+      <span class="ico ph"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></span>
+      <span class="txt"><span class="num" id="n2" dir="ltr">+20 128 725 7113</span></span>
+      <span class="actions">
+        <a class="mini" href="tel:+201287257113" data-en="Call" data-ar="اتصال">Call</a>
+        <a class="mini wa" href="https://wa.me/201287257113" target="_blank" rel="noopener" data-en="WhatsApp" data-ar="واتساب">WhatsApp</a>
+        <button class="mini copy" type="button" data-num="+201287257113" data-en="Copy" data-ar="نسخ">Copy</button>
+      </span>
+    </div>
+  </div>
+
+  <section class="qr">
+    <h2 class="section-title" data-en="Share this page" data-ar="شارك الصفحة">Share this page</h2>
+    <div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for this page"></div>
+    <p data-en="Scan the code to open this page" data-ar="امسح الرمز لفتح هذه الصفحة">Scan the code to open this page</p>
+  </section>
+
+  <footer data-en="© 2026 Elasmma for Real Estate" data-ar="© 2026 العاصمة العقارية">© 2026 Elasmma for Real Estate</footer>
+</div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var toggle = document.getElementById('lang-toggle');
+  function apply(lang) {
+    root.lang = lang;
+    root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-en]').forEach(function (el) {
+      el.textContent = el.getAttribute('data-' + lang);
+    });
+    toggle.textContent = lang === 'ar' ? 'English' : 'العربية';
+    try { localStorage.setItem('elasmma-lang', lang); } catch (e) {}
+  }
+  var saved = 'en';
+  try { saved = localStorage.getItem('elasmma-lang') || 'en'; } catch (e) {}
+  apply(saved);
+  toggle.addEventListener('click', function () { apply(root.lang === 'ar' ? 'en' : 'ar'); });
+
+  document.querySelectorAll('.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var num = btn.getAttribute('data-num');
+      var done = function () {
+        var lang = root.lang === 'ar' ? 'ar' : 'en';
+        btn.textContent = lang === 'ar' ? 'تم النسخ' : 'Copied';
+        setTimeout(function () { btn.textContent = btn.getAttribute('data-' + (root.lang === 'ar' ? 'ar' : 'en')); }, 1600);
+      };
+      var fallback = function () {
+        var el = btn.closest('.phone').querySelector('.num');
+        var r = document.createRange(); r.selectNodeContents(el);
+        var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      };
+      try {
+        navigator.clipboard.writeText(num).then(done, fallback);
+      } catch (e) { fallback(); }
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
